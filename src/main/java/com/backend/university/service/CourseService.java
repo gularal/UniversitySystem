@@ -8,7 +8,8 @@ public interface CourseService {
     List<Course> getAll();
     Course findById(Long id);
     Course  create(Course course);
-    //replace,field update
+    Course replaceOrCreate(Long id,Course course); //replace
+    Course update(Long id,Course course); // field update
 
     void deleteById(Long id);
 

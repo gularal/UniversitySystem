@@ -59,4 +59,6 @@ private Set<Faculty> faculties; //Fakülteler tekrar edemez.
     faculties.add(faculty);}
 
 
+    public void orElseThrow(Object o) {
+    }
 }

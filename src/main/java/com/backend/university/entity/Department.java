@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
+import java.util.Objects;
+
 @Getter
 @Setter
 @ToString
@@ -46,6 +48,6 @@ public class Department {
 
     @Override
     public int hashCode() {
-        return Object.hashCode(this.id);
+        return Objects.hashCode(this.id);
     }
 }
