@@ -17,7 +17,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="course", schema="uni_database")
+@Table(name="course", schema="uni-database")
 public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -68,5 +68,8 @@ private String code;
     @Override
     public int hashCode() {
         return Objects.hashCode(this.id);
+    }
+
+    public void add(Instructor instructor) {
     }
 }

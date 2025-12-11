@@ -15,7 +15,7 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="department", schema="uni_database")
+@Table(name="department", schema="uni-database")
 
 public class Department {
 

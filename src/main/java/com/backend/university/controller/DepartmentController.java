@@ -42,7 +42,7 @@ public Department replaceOrCreate(@Positive @PathVariable("id") Long id,
                        @Validated @RequestBody Department department){
     return departmentService.replaceOrCreate(id, department);
 }
-@PatchMapping("/{id]")
+@PatchMapping("/{id}")
 public Department update(@Positive @PathVariable("id") Long id,
                          @Validated @RequestBody Department department) {
     return departmentService.update(id, department);

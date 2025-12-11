@@ -1,5 +1,6 @@
 package com.backend.university.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
@@ -19,7 +20,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="instructor" , schema="uni_database")
+@Table(name="instructor" , schema="uni-database")
 public class Instructor {
 
     @Id
@@ -30,12 +31,14 @@ public class Instructor {
     @NotEmpty
     @Size(max=100)
     @Column(name="first_name")
+    @JsonProperty(value = "first_name")
     private String firstName;
 
     @NotNull
     @NotEmpty
     @Size(max=70)
     @Column(name="last_name")
+    @JsonProperty(value="last-name")
     private String lastName;
 
     @Size(max=100)
@@ -44,12 +47,13 @@ public class Instructor {
 
     @Size(max=20)
     @Column(name="phone_number")
+    @JsonProperty(value="phone_number")
     private String phoneNumber;
 
     @ManyToMany
     @JoinTable(
         name="course_instructor",
-            schema = "uni_database",
+            schema = "uni-database",
             joinColumns = @JoinColumn(name="instructor_id"),
             inverseJoinColumns = @JoinColumn(name="course_id")
     )

@@ -1,9 +1,14 @@
 package com.backend.university.controller;
 
 import com.backend.university.dto.CoursePatchRequestDto;
+import com.backend.university.dto.CourseRequestDto;
 import com.backend.university.dto.CourseResponseDto;
+import com.backend.university.dto.InstructorResponseDto;
 import com.backend.university.entity.Course;
+import com.backend.university.entity.Instructor;
 import com.backend.university.service.CourseService;
+import com.backend.university.service.InstructorService;
+import com.backend.university.service.InstructorServiceImpl;
 import jakarta.validation.constraints.Positive;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +19,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 import static java.util.Arrays.stream;
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 import java.util.Map;
 
 @RestController
@@ -21,10 +28,15 @@ import java.util.Map;
 @Slf4j
 public class CourseController {
     private final CourseService courseService;
+    private final InstructorService instructorService;
+
 
     @Autowired
-    public CourseController(CourseService courseService) {
+    public CourseController(CourseService courseService, InstructorService instructorService) {
+
         this.courseService = courseService;
+
+        this.instructorService= instructorService;
     }
 
     @GetMapping
@@ -44,16 +56,35 @@ public class CourseController {
     }
 
     @GetMapping("/{id}")
-    public Course findCourseById(@Positive @PathVariable("id") Long id) {
+    public CourseResponseDto findCourseById(@Positive @PathVariable("id") Long id) {
         log.debug("Getting course by ID {}...", id);
-        return courseService.findById(id);
+        Course course= courseService.findById(id);
+        return new CourseResponseDto(
+                course.getName(),
+                course.getCode(),
+                course.getCredit(),
+                course.getDepartment() ==null ? "" :course.getDepartment().getName()
+        );
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Course createCourse(@Validated @RequestBody Course course) {
+    public CourseResponseDto createCourse(@Validated @RequestBody CourseRequestDto courseDto) {
         log.debug("Saving the course...");
-        return courseService.create(course);
+
+        Course course = new Course();
+        course.setName(courseDto.getName());
+        course.setCode(courseDto.getCode());
+        course.setCredit(courseDto.getCredit());
+
+        course= courseService.create(course);
+
+        return new CourseResponseDto(
+                course.getName(),
+                course.getCode(),
+                course.getCredit(),
+                course.getDepartment() ==null ? "" :course.getDepartment().getName()
+        );
 
     }
 
@@ -84,6 +115,37 @@ public class CourseController {
         return courseService.update(id, course);
 
     }
+@GetMapping("/{id}/instructor")
+    public List<InstructorResponseDto> getAllInstructorsForCourseId(@Positive @PathVariable("id") Long id) {
+    Course course = courseService.findById(id);
+
+    return course
+         .getInstructors()
+         .stream()
+         .map(instructor -> new InstructorResponseDto(
+                 instructor.getFirstName(),
+                 instructor.getLastName(),
+                 instructor.getEmail(),
+                 instructor.getPhoneNumber()
+         ))
+         .toList();
+
+}
+
+@PatchMapping("/{courseId}/instructor/{instructorId}")
+    public CourseResponseDto assingInstructorToCourse(@Positive @PathVariable("courseId") Long courseId,
+                                                      @Positive @PathVariable("instructorId") Long instructorId) {
+        Course course = courseService.findById(courseId);
+        Instructor instructor = instructorService.findById(instructorId);
+        course.add(instructor);
+        courseService.update(courseId, course);
+        return new CourseResponseDto(
+                course.getName(),
+                course.getCode(),
+                course.getCredit(),
+                course.getDepartment() ==null ? "" :course.getDepartment().getName()
+        );
+}
 }
 
 

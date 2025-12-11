@@ -39,7 +39,7 @@ public class UniversityController {
                                       @Validated @RequestBody University university) {
         return universityService.replaceOrCreate(id, university);
     }
-    @PutMapping("/{id}")
+    @PatchMapping("/{id}")
     public University update(@Positive @PathVariable("id") Long id,
                              @Validated @RequestBody University university) {
         return universityService.update(id, university);

@@ -18,7 +18,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="faculty", schema="uni_database")
+@Table(name="faculty", schema="uni-database")
 
 public class Faculty {
 @Id
